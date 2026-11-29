@@ -346,6 +346,30 @@ input,select,textarea{font-size:16px}
 #orderForm .send .cta:hover{background:var(--ink);color:var(--bg)}
 #orderForm .send .cta:disabled{opacity:.6;cursor:default;background:transparent;color:var(--ink)}
 #orderForm .send .fh{margin-top:12px}
+/* 送る内容と送ったあと（PCはフォームの右、スマホは送信ボタンの下） */
+.after{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--support)}
+.after-h{margin:0 0 14px;font-size:12px;letter-spacing:.12em;color:var(--sub)}
+.slip{display:none}
+.after-steps{list-style:none;margin:0;padding:0;position:relative}
+.after-steps li{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding:0 0 18px 22px;line-height:1.6}
+.after-steps li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;box-sizing:border-box;border:1px solid var(--sub);background:var(--bg);border-radius:50%}
+.after-steps li:not(:last-child)::after{content:"";position:absolute;left:3px;top:15px;bottom:-6px;border-left:1px dashed var(--line)}
+.after-steps li.now::before{background:var(--ink);border-color:var(--ink)}
+.after-steps .t{grid-column:1/-1;font-family:var(--num);font-size:12px;color:var(--sub);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.after-steps b{grid-column:1/-1;font-weight:600;font-size:14px;color:var(--ink)}
+.after-steps .d{grid-column:1/-1;font-size:13px;color:var(--sub)}
+@media (min-width:860px){
+  .order-body{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:56px;align-items:start}
+  .after{position:sticky;top:28px;margin-top:4px;padding-top:0;border-top:0;padding-left:24px;border-left:1px solid var(--line)}
+  .slip{display:block;margin-bottom:30px}
+  .slip dl{margin:0;border-top:1px solid var(--ink)}
+  .slip dl div{display:grid;grid-template-columns:4.5em 1fr;column-gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline;font-size:13px}
+  .slip dt{color:var(--sub);font-size:12px}
+  .slip dd{margin:0;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .slip dd.empty{color:var(--line)}
+  .slip dd small{color:var(--sub);font-size:12px;margin-left:.6em}
+  .slip dd.n{font-family:var(--num);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+}
 .err{color:#F2B8B5;font-size:13px;min-height:1em}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#F2B8B5}}
 .done{padding:48px 0}
@@ -655,6 +679,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
   <div id="formWrap">
     <h2>ショートの依頼フォーム</h2>
     <p class="intro">30秒以内のボーカルMIXは基本料金6,500円です。金額と納期はメールでお知らせします。依頼するかは、返信を見てから決められます。</p>
+    <div class="order-body">
     <form id="orderForm" novalidate>
       <p class="grp"><span>ご連絡先と曲名</span><i aria-hidden="true"></i></p>
       <div class="f"><label for="name">お名前（活動名）</label><input id="name" name="name" required aria-describedby="e-name" autocomplete="nickname"><div class="err" id="e-name"></div></div>
@@ -666,8 +691,27 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
       <div class="f"><label for="files">素材のリンク<em>任意</em></label><input id="files" name="files" type="url" placeholder="ギガファイル便やGoogleドライブなど" aria-describedby="h-files"><p class="fh" id="h-files">ボーカルとオケをまとめたフォルダの共有リンクを貼ってください。録音前なら、受付メールへの返信で送れます。</p></div>
       <div class="f"><label for="note">イメージや気になっていること<em>任意</em></label><textarea id="note" name="note" placeholder="例：サビの声をもう少し前に出したい" aria-describedby="h-note"></textarea><p class="fh" id="h-note">キー変更や参考にしたい音源があれば、ここに書いてください。曲のBPMも、わかれば添えてください。すべて埋める必要はありません。</p></div>
       <div class="hp" aria-hidden="true"><label for="website">website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="send"><button class="cta" type="submit" id="submitBtn">依頼を送信する</button><p class="fh">送信すると、入力したアドレスに確認メールが自動で届きます。</p><div class="err" id="e-submit" role="alert"></div></div>
+      <div class="send"><button class="cta" type="submit" id="submitBtn">依頼を送信する</button><div class="err" id="e-submit" role="alert"></div></div>
     </form>
+    <aside class="after" aria-labelledby="afterTtl">
+      <div class="slip" aria-hidden="true">
+        <p class="after-h">送る内容</p>
+        <dl>
+          <div><dt>曲名</dt><dd data-mirror="song">―</dd></div>
+          <div><dt>活動名</dt><dd data-mirror="name">―</dd></div>
+          <div><dt>プラン</dt><dd>ショート<small>30秒以内</small></dd></div>
+          <div><dt>基本料金</dt><dd class="n">¥6,500</dd></div>
+        </dl>
+      </div>
+      <p class="after-h" id="afterTtl">送ったあと</p>
+      <ol class="after-steps">
+        <li class="now"><span class="t">送信直後</span><b>受付メールが届く</b><span class="d">入力したアドレスに自動で送られます。</span></li>
+        <li><span class="t">24時間以内</span><b>金額と納期の連絡</b><span class="d">これを見てから、依頼するか決めてください。</span></li>
+        <li><span class="t">録り終えたら</span><b>素材を送る</b><span class="d">受付メールに返信して、共有リンクを送ります。</span></li>
+        <li><span class="t">通常 1か月</span><b>仕上がりを確認</b><span class="d">修正点を伝えて、完成データを受け取ります。</span></li>
+      </ol>
+    </aside>
+    </div>
     <p class="back-foot"><button class="back" type="button" data-go="top"><span aria-hidden="true">←</span>トップへ戻る</button></p>
   </div>
   <div class="done" id="done" hidden aria-live="polite">
@@ -945,6 +989,10 @@ document.getElementById('toOrderFromQuiz').addEventListener('click',()=>{
 
 /* form */
 const form = document.getElementById('orderForm');
+/* 右側の「送る内容」に入力中の曲名・活動名を写す（PCのみ表示） */
+function mirrorSlip(){document.querySelectorAll('[data-mirror]').forEach(dd=>{const v=(document.getElementById(dd.dataset.mirror).value||'').trim();dd.textContent=v||'―';dd.classList.toggle('empty',!v);});}
+form.addEventListener('input',mirrorSlip);
+mirrorSlip();
 document.getElementById('retryOrder').addEventListener('click',()=>{
   document.getElementById('done').hidden = true;
   document.getElementById('formWrap').hidden = false;
