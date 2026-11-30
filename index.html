@@ -192,6 +192,24 @@ h3{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.02em;
 .steps li::before{content:counter(s);font-family:var(--num);font-size:13px;color:var(--sub)}
 .steps b{display:block}
 .steps span{color:var(--sub);font-size:14px}
+/* 素材フォルダの例：DAWのトラック表示のように、全ファイルが同じ0:00から始まることを見せる */
+.kit{margin:16px 0 2px;padding:0;max-width:600px;--lane:#7d838a}
+.kit-h,.kit-r{display:grid;grid-template-columns:128px 1fr;column-gap:12px;align-items:center}
+.kit-h{font-family:var(--num);font-size:11px;color:var(--sub);letter-spacing:.04em;margin-bottom:6px;grid-template-columns:128px auto 1fr}
+.kit-h i{font-style:normal}.kit-h i:nth-child(2){margin-left:-1px}.kit-h i:first-child{font-family:var(--support)}.kit-h i:last-child{text-align:right;font-family:var(--support)}
+.kit-r{height:26px;border-top:1px solid var(--line)}
+.kit-r:last-of-type{border-bottom:1px solid var(--line)}
+.kit-r code{font-family:var(--num);font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kit-r i{position:relative;height:12px;border-left:2px solid var(--ink);
+  background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.kit-r i::after{content:"";position:absolute;inset:2px 0;background:var(--seg);opacity:.9}
+.kv{--seg:linear-gradient(90deg,transparent 0 17%,var(--lane) 17% 46%,transparent 46% 52%,var(--lane) 52% 88%,transparent 88%)}
+.kh{--seg:linear-gradient(90deg,transparent 0 52%,var(--lane) 52% 61%,transparent 61% 70%,var(--lane) 70% 86%,transparent 86%)}
+.ki{--seg:linear-gradient(90deg,#4d5258 0 100%)}
+.kit-n{margin:10px 0 0;word-break:keep-all;overflow-wrap:anywhere;font-family:var(--support);font-size:13px;line-height:1.75;color:var(--sub)}
+.kit-n i{font-style:normal}@media(min-width:621px){.kit-n i{white-space:nowrap}}
+.kit-n em{font-style:normal;color:var(--ink);font-family:var(--num)}
+@media(max-width:620px){.kit-h,.kit-r{grid-template-columns:108px 1fr;column-gap:8px}.kit-h{grid-template-columns:108px auto 1fr}.kit-r code{font-size:11px}}
 .tips{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tips summary{cursor:pointer;padding:18px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between}
 .tips summary::-webkit-details-marker{display:none}
@@ -435,7 +453,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 .md{color:var(--sub);font-size:13px}
 .mp{font-family:var(--num);font-weight:600;font-size:clamp(22px,5vw,28px);letter-spacing:.02em}
 .mp::before{content:"¥";font-size:.6em;margin-right:2px;color:var(--sub)}
-.menu-inc{margin:18px 0 22px;font-size:13px;color:var(--sub);line-height:1.8}
+.menu-inc{margin:18px 0 22px;font-size:13px;color:var(--sub);line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
 .menu-opt{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .menu-opt li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .menu-opt li span:last-child{font-family:var(--num);color:var(--sub)}
@@ -460,6 +478,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 .err{font-family:var(--support);line-height:1.7}
 .err:empty{min-height:0}
 .menu-list li.solo{margin-top:10px;padding-top:14px;border-top:1px dashed var(--line)}
+@media(max-width:620px){.menu-list li.solo .md{grid-column:1/-1;grid-row:2}.menu-list li.solo .mp{grid-column:3;grid-row:1}}
 </style>
 </head>
 <body class="intro">
@@ -533,7 +552,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
         <li><span class="mn">プレミアム</span><span class="md">フル・丁寧仕上げ</span><span class="mp">20,000</span><i class="mb" style="--w:100%" aria-hidden="true"></i></li>
         <li class="solo"><span class="mn">マスタリングのみ</span><span class="md">MIX済みの音源を仕上げ</span><span class="mp">3,000</span></li>
       </ul>
-      <p class="menu-inc">全プラン込み：ピッチ・タイミング補正／ノイズ処理／ハモリ1声／マスタリング（ボーカル3トラックまで）</p>
+      <p class="menu-inc">MIXの4プランに込み：ピッチ・タイミング補正／<wbr>ノイズ処理／<wbr>ハモリ1声／<wbr>マスタリング<wbr>（ボーカル3トラックまで）</p>
       <ul class="menu-opt">
         <li><span>トラック追加</span><span>+2,000／本</span></li>
         <li><span>ハモリ追加</span><span>+1,500〜</span></li>
@@ -580,7 +599,14 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
   <ol class="steps">
     <li><div><b>フォームを送る</b><span>活動名・メールアドレス・曲名を入力。素材のリンクはあとから送れます。</span></div></li>
     <li><div><b>金額と納期のご連絡</b><span>24時間以内にメールでお送りします。</span></div></li>
-    <li><div><b>素材を送ってお支払い</b><span>ボーカルと伴奏を同じフォルダにまとめ、受付メールへの返信で共有リンクを送ってください。</span></div></li>
+    <li><div><b>素材を送ってお支払い</b><span>ボーカルと伴奏を同じフォルダにまとめ、受付メールへの返信で共有リンクを送ってください。</span>
+      <figure class="kit" aria-label="フォルダの中身の例。どのファイルも曲の頭0:00から書き出します">
+        <figcaption class="kit-h"><i>フォルダの例</i><i>0:00</i><i>曲の終わり</i></figcaption>
+        <div class="kit-r"><code>vocal_main.wav</code><i class="kv"></i></div>
+        <div class="kit-r"><code>vocal_harmo.wav</code><i class="kh"></i></div>
+        <div class="kit-r"><code>inst.wav</code><i class="ki"></i></div>
+        <p class="kit-n">歌い出しが遅くても、<wbr>無音のまま<em>0:00から</em>書き出す。<wbr><i>ボーカルはエフェクトなし、パートごとに1ファイル。</i></p>
+      </figure></div></li>
     <li><div><b>仕上がりを確認</b><span>「サビの声をもう少し前に」など、気になる箇所を伝えてください。</span></div></li>
     <li><div><b>完成データを受け取る</b><span>動画にそのまま使える形でお渡しします。</span></div></li>
   </ol>
