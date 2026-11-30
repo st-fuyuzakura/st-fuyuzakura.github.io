@@ -567,11 +567,11 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 <!-- BEGINNER -->
 <section class="view wrap page" id="v-beginner">
   <h2>はじめてのMIX依頼</h2>
-  <p class="intro">3つ答えると、<wbr>プランと料金の目安が<wbr>出ます。<br>曲が未定なら<wbr>「まだ決めていない」を<wbr>選んでください。</p>
+  <p class="intro">今は30秒以内のショートを受け付けています。<br>ほかの長さでも、料金の目安を確認できます。</p>
   <p class="qmeter" aria-hidden="true"><span class="qm-bar"><i></i><i></i><i></i></span><span class="qm-t" id="qmT"><b>0</b> / 3</span></p>
 
-  <div class="q"><fieldset><legend>歌った長さは？</legend><div class="opts" id="q1">
-    <label><input type="radio" name="len" value="short"><span>30秒くらい（サビだけ等）</span></label>
+  <div class="q"><fieldset><legend>MIXしたい長さは？</legend><div class="opts" id="q1">
+    <label><input type="radio" name="len" value="short"><span>30秒以内（サビだけなど）</span></label>
     <label><input type="radio" name="len" value="one"><span>1番だけ</span></label>
     <label><input type="radio" name="len" value="full"><span>フルで1曲</span></label>
     <label><input type="radio" name="len" value="unknown"><span>まだ決めていない</span></label>
@@ -774,6 +774,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 /* ここに Google Apps Script のウェブアプリURLを貼ると、送信がスプレッドシートに届きます */
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbxsRdi_iVPfXKcYsvTHmD8VXovn9ZcLGcKOgHeOGkjlE5voNLj8hm9fcxYc5E1ngxXx/exec';
 
+const homeTitle = document.title;
 const views = ['top','beginner','pro','order'];
 function show(){
   let h = location.hash.replace('#','') || 'top';
@@ -783,6 +784,7 @@ function show(){
   const currentPage = document.getElementById('currentPage');
   currentPage.textContent = ({beginner:'はじめての方',pro:'料金・仕様',order:'依頼フォーム'})[h] || '';
   currentPage.hidden = h==='top';
+  document.title = h==='top' ? homeTitle : currentPage.textContent + ' | Studio冬桜';
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', show);
@@ -962,7 +964,7 @@ function evalQuiz(){
   rush = r.value==='yes';
   let key = len.value==='short'?'short':len.value==='one'?'one':len.value==='full'?(care.value==='high'?'prem':'full'):'ask';
   chosen = PLANS[key];
-  const TAG = {short:'30秒くらい',one:'1番だけ',full:'フルで1曲',unknown:'長さは未定',std:'おまかせ',high:'細かく相談'};
+  const TAG = {short:'30秒以内',one:'1番だけ',full:'フルで1曲',unknown:'長さは未定',std:'おまかせ',high:'細かく相談'};
   document.getElementById('rWhy').textContent = [TAG[len.value],TAG[care.value]].concat(rush?['お急ぎ']:[]).join(' ／ ')+' なら';
   document.getElementById('rName').textContent = chosen.name;
   const pe = document.getElementById('rPrice'), m = chosen.price.match(/[\d,]+/);
