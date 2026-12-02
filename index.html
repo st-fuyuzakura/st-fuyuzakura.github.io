@@ -547,7 +547,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
       <button class="door main" type="button" data-go="beginner"><b>はじめて依頼する</b><span>質問は<em>3</em>つ。歌った長さと仕上げ方から、プランと料金の目安が出ます</span></button>
       <button class="door" type="button" data-go="pro"><b>料金・仕様を見る</b><span>トラック数、ハモリ、追加料金、素材の渡し方</span></button>
     </div>
-    <p class="door-direct">現在の受付はショート（30秒以内）のみです。<button type="button" data-go="order">依頼フォームへ直接<span aria-hidden="true"> →</span></button></p>
+    <p class="door-direct">30秒以内・基本料金6,500円<button type="button" data-go="order">ショートの依頼フォームへ<span aria-hidden="true"> →</span></button></p>
   </div>
 
   <section class="menu" aria-labelledby="menuTtl">
@@ -787,7 +787,7 @@ const GAS_URL = 'https://script.google.com/macros/s/AKfycbxsRdi_iVPfXKcYsvTHmD8V
 
 const homeTitle = document.title;
 const views = ['top','beginner','pro','order'];
-function show(){
+function show(moveFocus = false){
   let h = location.hash.replace('#','') || 'top';
   if(!views.includes(h)) h = 'top';
   views.forEach(v => document.getElementById('v-'+v).classList.toggle('on', v===h));
@@ -796,9 +796,18 @@ function show(){
   currentPage.textContent = ({beginner:'はじめての方',pro:'料金・仕様',order:'依頼フォーム'})[h] || '';
   currentPage.hidden = h==='top';
   document.title = h==='top' ? homeTitle : currentPage.textContent + ' | Studio冬桜';
+  if(moveFocus){
+    const view = document.getElementById('v-'+h);
+    const target = h==='top' ? document.querySelector('header .logo') :
+      Array.from(view.querySelectorAll('h2')).find(el => el.getClientRects().length);
+    if(target){
+      if(target.tagName==='H2') target.tabIndex = -1;
+      target.focus({preventScroll:true});
+    }
+  }
   window.scrollTo(0,0);
 }
-window.addEventListener('hashchange', show);
+window.addEventListener('hashchange', () => show(true));
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => location.hash = b.dataset.go));
 document.getElementById('backBtn').addEventListener('click', () => location.hash = 'top');
 show();
