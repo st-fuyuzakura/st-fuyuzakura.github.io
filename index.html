@@ -509,13 +509,13 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
       <div class="ab" role="group" aria-label="聴き比べ">
         <button type="button" id="bPlay" class="play" aria-pressed="false" hidden><span class="ico" aria-hidden="true"></span><span class="lb">再生</span></button>
         <span class="seg">
-          <button type="button" id="bBefore" aria-pressed="false">MIX前</button>
-          <button type="button" id="bAfter" aria-pressed="false">MIX後</button>
-          <button type="button" id="bMaster" aria-pressed="true">マスタリング後</button>
+          <button type="button" id="bBefore" disabled aria-pressed="false">MIX前</button>
+          <button type="button" id="bAfter" disabled aria-pressed="false">MIX後</button>
+          <button type="button" id="bMaster" disabled aria-pressed="true">マスタリング後</button>
           <span class="ind" aria-hidden="true"></span>
         </span>
         <span class="time" id="tm" hidden>0:00 / 0:00</span>
-        <small id="audioNote">サンプル音源は準備中です。</small>
+        <small id="audioNote" role="status">試聴音源を読み込んでいます。</small>
       </div>
     </div>
 
@@ -951,17 +951,20 @@ async function loadOne(name){
   throw new Error('no '+name);
 }
 (async()=>{
+  const note = document.getElementById('audioNote');
   try{
-    const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){ note.textContent='このブラウザでは試聴できません。'; return; }
     const raw=await Promise.all([loadOne('before'),loadOne('after'),loadOne('master').catch(()=>null)]);
     const ctx=new AC();
     const dec=b=>b?new Promise((ok,ng)=>ctx.decodeAudioData(b,ok,ng)):null;
     AU.buf=await Promise.all(raw.map(dec)); AU.ctx=ctx;
     if(!AU.buf[2]){ bM.hidden=true; if(mode===2) pick(1,true); }
-    document.getElementById('audioNote').textContent='';
+    modeBtns.forEach(button => { button.disabled = false; });
+    note.textContent='';
     bP.hidden=false; tm.hidden=false; updTime(); cv.classList.add('tap'); bP.classList.add('hint'); moveInd(false);
     fit();
-  }catch(e){ /* 音源が無い・読めないときは描画した波形のまま */ }
+  }catch(e){ note.textContent='試聴音源を読み込めませんでした。ページを再読み込みしてください。'; }
 })();
 fit();
 moveInd(false);
