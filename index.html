@@ -444,6 +444,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 .intake li b{font-size:15px;font-weight:400}
 /* 受付中のプランだけ本文色・大きめにし、休止中の3つと縦線で分ける */
 .intake li.on{font-size:16px;font-weight:600;color:var(--ink);padding-right:22px;margin-right:2px;border-right:1px solid var(--line)}
+.intake li.on:has(+ li.on){border-right:0;padding-right:0}
 .intake li.on b{font-size:18px;font-weight:600}
 .intake li.on small{font-size:13px;font-weight:400;color:var(--sub);margin-left:.3em}
 @media (prefers-reduced-motion:no-preference){.intake li.on b{animation:lamp 3.2s ease-in-out infinite}}
@@ -490,6 +491,14 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 .menu-list li.paused .mp{color:var(--sub);font-weight:500}
 .menu-list li.paused .mb::after{background:var(--sub);opacity:.45}
 .menu-list li.paused:hover .mb::after{background:var(--sub)}
+.pick{border:0;padding:0;margin:0}
+.pick legend{font-size:14px;font-weight:500;padding:0;margin-bottom:6px}
+.pick label{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);margin-top:-1px;cursor:pointer;font-weight:400}
+.pick label:has(input:checked){border-color:var(--ink);position:relative;z-index:1}
+.pick label span:first-of-type{flex:1;font-size:13px;color:var(--sub);line-height:1.5}
+.pick label b{display:block;font-size:15px;color:var(--ink)}
+.pick .n{font-family:var(--num);font-size:17px}
+.pick input{accent-color:var(--ink);width:18px;height:18px;min-height:0;margin:0}
 </style>
 </head>
 <body class="intro">
@@ -520,13 +529,13 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
     </div>
 
     <section class="intake" aria-labelledby="intake-title">
-      <div class="in-head"><h2 id="intake-title">依頼の受付状況</h2><time datetime="2026-11-26">11.26 時点</time></div>
+      <div class="in-head"><h2 id="intake-title">依頼の受付状況</h2><time datetime="2026-12-04">12.04 時点</time></div>
       <ul>
         <li class="on"><b role="img" aria-label="受付中">○</b>ショート<small>30秒以内・受付中</small></li>
+        <li class="on"><b role="img" aria-label="受付中">○</b>マスタリングのみ<small>受付中</small></li>
         <li><b role="img" aria-label="受付休止中">×</b>ワンコーラス</li>
         <li><b role="img" aria-label="受付休止中">×</b>スタンダード</li>
         <li><b role="img" aria-label="受付休止中">×</b>プレミアム</li>
-        <li><b role="img" aria-label="受付休止中">×</b>マスタリングのみ</li>
       </ul>
     </section>
 
@@ -561,7 +570,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
         <li class="paused"><span class="mn">ワンコーラス</span><span class="md">1番程度<em>休止中</em></span><span class="mp">10,500</span><i class="mb" style="--w:42%" aria-hidden="true"></i></li>
         <li class="paused"><span class="mn">スタンダード</span><span class="md">フル<em>休止中</em></span><span class="mp">15,000</span><i class="mb" style="--w:100%" aria-hidden="true"></i></li>
         <li class="paused"><span class="mn">プレミアム</span><span class="md">フル・丁寧仕上げ<em>休止中</em></span><span class="mp">20,000</span><i class="mb" style="--w:100%" aria-hidden="true"></i></li>
-        <li class="solo paused"><span class="mn">マスタリングのみ</span><span class="md">MIX済みの音源を仕上げ<em>休止中</em></span><span class="mp">3,000</span></li>
+        <li class="solo on"><span class="mn">マスタリングのみ</span><span class="md">MIX済みの音源を仕上げ<em>受付中</em></span><span class="mp">3,000</span></li>
       </ul>
       <p class="menu-inc">MIXの4プランに込み：ピッチ・タイミング補正／<wbr>ノイズ処理／<wbr>ハモリ1声／<wbr>マスタリング<wbr>（ボーカル3トラックまで）</p>
       <ul class="menu-opt">
@@ -681,7 +690,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 
   <h3>マスタリングだけ頼むとき</h3>
   <div class="tbl"><table class="opt"><tbody>
-    <tr class="paused"><td><b>マスタリングのみ<small class="tag">受付休止中</small></b><small>MIX済みの音源（1ファイル）の音量と音質を整えて仕上げます。ボーカルの補正やノイズ処理は含みません。</small></td><td class="n"><span class="u">¥</span>3,000</td></tr>
+    <tr class="on"><td><b>マスタリングのみ<small class="tag"><i aria-hidden="true">○</i>受付中</small></b><small>MIX済みの音源（1ファイル）の音量と音質を整えて仕上げます。ボーカルの補正やノイズ処理は含みません。</small></td><td class="n"><span class="u">¥</span>3,000</td></tr>
   </tbody></table></div>
 
   <h3>追加料金がかかる作業</h3>
@@ -707,25 +716,28 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
     <dt>お支払い</dt><dd>［支払い方法：仮］着手前にお支払い</dd>
     <dt>キャンセル</dt><dd>［キャンセル規定：仮］</dd>
   </dl>
-  <p class="pro-go"><button class="cta" type="button" data-go="order">依頼フォームへ</button><span>現在はショートのみ受付中です</span></p>
+  <p class="pro-go"><button class="cta" type="button" data-go="order">依頼フォームへ</button><span>現在はショートとマスタリングのみを受付中です</span></p>
   <p class="back-foot"><button class="back" type="button" data-go="top"><span aria-hidden="true">←</span>トップへ戻る</button></p>
 </section>
 
 <!-- ORDER -->
 <section class="view wrap page" id="v-order">
   <div id="formWrap">
-    <h2>ショートの依頼フォーム</h2>
-    <p class="intro">30秒以内のボーカルMIXは基本料金6,500円です。金額と納期はメールでお知らせします。依頼するかは、返信を見てから決められます。</p>
+    <h2>依頼フォーム</h2>
+    <p class="intro">受付中はショート（30秒以内のボーカルMIX・6,500円）と、マスタリングのみ（3,000円）です。金額と納期はメールでお知らせします。依頼するかは、返信を見てから決められます。</p>
     <div class="order-body">
     <form id="orderForm" novalidate>
       <p class="grp"><span>ご連絡先と曲名</span><i aria-hidden="true"></i></p>
       <div class="f"><label for="name">お名前（活動名）</label><input id="name" name="name" required aria-describedby="e-name" autocomplete="nickname"><div class="err" id="e-name"></div></div>
       <div class="f"><label for="contact">連絡先メールアドレス</label><input id="contact" name="contact" required aria-describedby="e-contact" type="email" autocomplete="email" inputmode="email"><div class="err" id="e-contact"></div></div>
       <div class="f"><label for="song">曲名</label><input id="song" name="song" required aria-describedby="e-song" placeholder="例：〇〇／原曲URLでも可"><div class="err" id="e-song"></div></div>
-      <input id="plan" name="plan" type="hidden" value="ショート ¥6,500">
+      <fieldset class="f pick" aria-describedby="e-plan"><legend>頼む内容</legend>
+        <label><input type="radio" name="plan" value="ショート ¥6,500" data-n="ショート" data-d="30秒以内" data-p="¥6,500" checked><span><b>ショート</b>30秒以内のボーカルMIX</span><span class="n">¥6,500</span></label>
+        <label><input type="radio" name="plan" value="マスタリングのみ ¥3,000" data-n="マスタリングのみ" data-d="MIX済みの音源" data-p="¥3,000"><span><b>マスタリングのみ</b>MIX済みの音源1つを仕上げ</span><span class="n">¥3,000</span></label>
+        <div class="err" id="e-plan"></div></fieldset>
       <p class="grp grp-opt"><span>わかれば書いてください</span><small>あとからメールで送っても大丈夫です</small><i aria-hidden="true"></i></p>
       <div class="f"><label for="x">XのID<em>任意</em></label><input id="x" name="x" placeholder="@"></div>
-      <div class="f"><label for="files">素材のリンク<em>任意</em></label><input id="files" name="files" type="url" placeholder="https://…" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" aria-describedby="h-files e-files"><p class="fh" id="h-files">ボーカルとオケをアップロードしたら、共有リンクをここに貼ってください。録音前なら空欄のまま、あとで受付メールに返信できます。</p><div class="err" id="e-files"></div></div>
+      <div class="f"><label for="files">素材のリンク<em>任意</em></label><input id="files" name="files" type="url" placeholder="https://…" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" aria-describedby="h-files e-files"><p class="fh" id="h-files">ボーカルとオケ（マスタリングのみはMIX済みの音源1つ）をアップロードしたら、共有リンクをここに貼ってください。録音前なら空欄のまま、あとで受付メールに返信できます。</p><div class="err" id="e-files"></div></div>
       <div class="f"><label for="note">イメージや気になっていること<em>任意</em></label><textarea id="note" name="note" placeholder="例：サビの声をもう少し前に出したい" aria-describedby="h-note"></textarea><p class="fh" id="h-note">「サビの最後の声が小さい」など、気になるところを一言。<br>キーやテンポの例：原曲から半音下げ、<span class="nw">BPM 120</span>。参考曲はURLでどうぞ。</p></div>
       <div class="hp" aria-hidden="true"><label for="website">website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="send"><button class="cta" type="submit" id="submitBtn">依頼を送信する</button><div class="err" id="e-submit" role="alert"></div></div>
@@ -736,8 +748,8 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
         <dl>
           <div><dt>曲名</dt><dd data-mirror="song">―</dd></div>
           <div><dt>活動名</dt><dd data-mirror="name">―</dd></div>
-          <div><dt>プラン</dt><dd>ショート<small>30秒以内</small></dd></div>
-          <div><dt>基本料金</dt><dd class="n">¥6,500</dd></div>
+          <div><dt>プラン</dt><dd id="slipPlan">ショート<small>30秒以内</small></dd></div>
+          <div><dt>基本料金</dt><dd class="n" id="slipPrice">¥6,500</dd></div>
         </dl>
       </div>
       <p class="after-h" id="afterTtl">送ったあと</p>
@@ -769,7 +781,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
     <dl class="ft-cond" aria-label="受付の条件">
       <dt>通常納期</dt><dd>全プラン <span class="n">1</span>か月</dd>
       <dt>お急ぎ</dt><dd><span class="n">7</span>日以内・追加 <span class="n">¥3,000</span></dd>
-      <dt>受付</dt><dd>ショートのみ・依頼フォームから</dd>
+      <dt>受付</dt><dd>ショート・マスタリングのみ／依頼フォームから</dd>
       <dt>X</dt><dd><span class="tmp">［@アカウントID：仮］</span></dd>
     </dl>
     <nav class="ft-nav" aria-label="フッター">
@@ -1028,7 +1040,8 @@ document.querySelectorAll('#v-beginner input').forEach(i=>i.addEventListener('ch
 meterQuiz();
 document.getElementById('toOrderFromQuiz').addEventListener('click',()=>{
   if(chosen){
-    document.getElementById('plan').value = chosen.plan;
+    const r = document.querySelector('input[name=plan][value="'+chosen.plan+'"]');
+    if(r){ r.checked = true; syncPlan(); }
   }
   // 診断が追加した行だけ更新し、依頼者が書いた希望は残す。
   const note = document.getElementById('note'), marker = '【プラン診断】お急ぎ（7日以内・追加 ¥3,000）希望';
@@ -1099,6 +1112,12 @@ form.addEventListener('submit', async e=>{
     form.removeAttribute('aria-busy');
   }
 });
+function syncPlan(){
+  const r = document.querySelector('input[name=plan]:checked'); if(!r) return;
+  document.getElementById('slipPlan').innerHTML = r.dataset.n+'<small>'+r.dataset.d+'</small>';
+  document.getElementById('slipPrice').textContent = r.dataset.p;
+}
+document.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',syncPlan));
 </script>
 </body>
 </html>
