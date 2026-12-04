@@ -725,7 +725,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
       <input id="plan" name="plan" type="hidden" value="ショート ¥6,500">
       <p class="grp grp-opt"><span>わかれば書いてください</span><small>あとからメールで送っても大丈夫です</small><i aria-hidden="true"></i></p>
       <div class="f"><label for="x">XのID<em>任意</em></label><input id="x" name="x" placeholder="@"></div>
-      <div class="f"><label for="files">素材のリンク<em>任意</em></label><input id="files" name="files" type="url" placeholder="ギガファイル便やGoogleドライブなど" aria-describedby="h-files"><p class="fh" id="h-files">ボーカルとオケをまとめたフォルダの共有リンクを貼ってください。録音前なら、受付メールへの返信で送れます。</p></div>
+      <div class="f"><label for="files">素材のリンク<em>任意</em></label><input id="files" name="files" type="url" placeholder="https://…" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" aria-describedby="h-files e-files"><p class="fh" id="h-files">ボーカルとオケをアップロードしたら、共有リンクをここに貼ってください。録音前なら空欄のまま、あとで受付メールに返信できます。</p><div class="err" id="e-files"></div></div>
       <div class="f"><label for="note">イメージや気になっていること<em>任意</em></label><textarea id="note" name="note" placeholder="例：サビの声をもう少し前に出したい" aria-describedby="h-note"></textarea><p class="fh" id="h-note">「サビの最後の声が小さい」など、気になるところを一言。<br>キーやテンポの例：原曲から半音下げ、<span class="nw">BPM 120</span>。参考曲はURLでどうぞ。</p></div>
       <div class="hp" aria-hidden="true"><label for="website">website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="send"><button class="cta" type="submit" id="submitBtn">依頼を送信する</button><div class="err" id="e-submit" role="alert"></div></div>
@@ -1056,15 +1056,17 @@ function clearFieldError(k){
   document.getElementById('e-'+k).textContent = '';
   document.getElementById(k).removeAttribute('aria-invalid');
 }
-Object.keys(req).forEach(k=>document.getElementById(k).addEventListener('input',()=>clearFieldError(k)));
+const fields = [...Object.keys(req), 'files'];
+fields.forEach(k=>document.getElementById(k).addEventListener('input',()=>clearFieldError(k)));
 form.addEventListener('submit', async e=>{
   e.preventDefault();
   const btn = document.getElementById('submitBtn');
   if(btn.disabled) return; // 連打・Enter等でも処理中と送信済みの再送信を防ぐ
   let firstInvalid = null;
-  for(const k in req){
+  for(const k of fields){
     const v = document.getElementById(k).value.trim();
-    let msg = v ? '' : req[k];
+    let msg = v ? '' : (req[k] || '');
+    if(k==='files' && !form.elements.files.validity.valid) msg = 'http:// または https:// から始まる共有リンクを貼ってください。';
     if(k==='contact' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = 'メールアドレスの形式を確認してください';
     document.getElementById('e-'+k).textContent = msg;
     document.getElementById(k).setAttribute('aria-invalid', String(Boolean(msg)));
