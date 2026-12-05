@@ -506,6 +506,27 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 .pick label b{display:block;font-size:15px;color:var(--ink)}
 .pick .n{font-family:var(--num);font-size:17px}
 .pick input{accent-color:var(--ink);width:18px;height:18px;min-height:0;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink);margin:8px 0 0}
+.svc{padding:28px 32px 32px 0;display:flex;flex-direction:column}
+.svc+.svc{padding:28px 0 32px 32px;border-left:1px solid var(--line)}
+.svc-en{font:600 11px/1 var(--num);letter-spacing:.2em;color:var(--sub);margin:0 0 14px}
+.svc h2{font:500 clamp(26px,3vw,34px)/1.3 var(--serif);margin:0;letter-spacing:.02em}
+.svc-for{color:var(--sub);margin:8px 0 22px;font-size:15px}
+.svc-price{font:400 40px/1 var(--num);margin:0;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.svc-price .u{font-size:.45em;color:var(--sub);margin:0 2px}
+.svc-st{font-size:13px;color:var(--ink);margin:12px 0 26px}
+.svc-st i{font-style:normal;margin-right:.4em}
+@media (prefers-reduced-motion:no-preference){.svc-st i{display:inline-block;animation:lamp 3.2s ease-in-out infinite}}
+.svc-go{margin-top:auto;display:flex;align-items:center;gap:22px}
+.svc-go .lnk{white-space:nowrap}
+@media(max-width:620px){
+  .split{grid-template-columns:1fr}
+  .svc,.svc+.svc{padding:26px 0 30px;border-left:0}
+  .svc+.svc{border-top:1px solid var(--line)}
+  .svc-price{font-size:34px}
+}
+.svc .cta{background:transparent;color:var(--ink);border:1px solid var(--sub);font-weight:500;padding:12px 22px;min-height:48px}
+.svc .cta:hover{border-color:var(--ink)}
 </style>
 </head>
 <body class="intro">
@@ -535,57 +556,45 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
       </div>
     </div>
 
-    <section class="intake" aria-labelledby="intake-title">
-      <div class="in-head"><h2 id="intake-title">依頼の受付状況</h2><time datetime="2026-12-04">12.04 時点</time></div>
-      <ul>
-        <li class="on"><b role="img" aria-label="受付中">○</b>ショート<small>30秒以内・受付中</small></li>
-        <li class="on"><b role="img" aria-label="受付中">○</b>マスタリングのみ<small>受付中</small></li>
-        <li><b role="img" aria-label="受付休止中">×</b>ワンコーラス</li>
-        <li><b role="img" aria-label="受付休止中">×</b>スタンダード</li>
-        <li><b role="img" aria-label="受付休止中">×</b>プレミアム</li>
-      </ul>
-    </section>
-
-    <div class="hero-copy">
     <h1 class="vh">Studio冬桜　歌ってみたのボーカルMIXとマスタリング</h1>
-    <div class="hero-side">
-      <ul class="spec" aria-label="料金と納期の目安">
-        <li><span class="k">MIX料金</span><b>¥6,500</b>から</li>
-        <li><span class="k">通常納期</span><b>1</b>か月</li>
-        <li><span class="k">お急ぎ</span><b>7</b>日以内</li>
-      </ul>
+    <div class="split">
+      <section class="svc" aria-labelledby="svcMix">
+        <p class="svc-en">VOCAL MIX</p>
+        <h2 id="svcMix">ボーカルMIX</h2>
+        <p class="svc-for">録った歌とオケを送る方へ</p>
+        <p class="svc-price"><span class="u">¥</span>6,500<span class="u">〜</span></p>
+        <p class="svc-st"><i aria-hidden="true">○</i>ショート（30秒以内）受付中</p>
+        <div class="svc-go">
+          <button class="cta" type="button" data-go="beginner">プランを選ぶ</button>
+          <button class="lnk" type="button" data-go="pro">料金表</button>
+        </div>
+      </section>
+      <section class="svc" aria-labelledby="svcMas">
+        <p class="svc-en">MASTERING</p>
+        <h2 id="svcMas">マスタリング</h2>
+        <p class="svc-for">MIX済みの音源を仕上げたい方へ</p>
+        <p class="svc-price"><span class="u">¥</span>3,000</p>
+        <p class="svc-st"><i aria-hidden="true">○</i>受付中</p>
+        <div class="svc-go">
+          <button class="cta" type="button" data-go="mastering">くわしく見る</button>
+        </div>
+      </section>
     </div>
-
-    </div>
-
-    <div class="doors">
-      <button class="door main" type="button" data-go="beginner"><b>はじめて依頼する</b><span>質問は<em>3</em>つ。歌った長さと仕上げ方から、プランと料金の目安が出ます</span></button>
-      <button class="door" type="button" data-go="mastering"><b>マスタリングだけ頼む</b><span>MIX済みの音源を1つ送るだけ。<em>3,000</em>円</span></button>
-      <button class="door" type="button" data-go="pro"><b>料金・仕様を見る</b><span>トラック数、ハモリ、追加料金、素材の渡し方</span></button>
-    </div>
-    <p class="door-direct">30秒以内・基本料金6,500円<button type="button" data-go="order">ショートの依頼フォームへ<span aria-hidden="true"> →</span></button></p>
   </div>
 
   <section class="menu" aria-labelledby="menuTtl">
     <div class="menu-card">
       <div class="menu-head">
         <svg viewBox="-34 -34 68 68" aria-hidden="true"><use href="#pt"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/></svg>
-        <h2 id="menuTtl">料金</h2><p class="menu-meta">通常納期は全プラン<b>1</b>か月</p>
+        <h2 id="menuTtl">ボーカルMIXの料金</h2><p class="menu-meta">通常納期は全プラン<b>1</b>か月</p>
       </div>
       <ul class="menu-list">
         <li class="on"><span class="mn">ショート</span><span class="md">30秒以内<em>受付中</em></span><span class="mp">6,500</span><i class="mb" style="--w:14%" aria-hidden="true"></i></li>
         <li class="paused"><span class="mn">ワンコーラス</span><span class="md">1番程度<em>休止中</em></span><span class="mp">10,500</span><i class="mb" style="--w:42%" aria-hidden="true"></i></li>
         <li class="paused"><span class="mn">スタンダード</span><span class="md">フル<em>休止中</em></span><span class="mp">15,000</span><i class="mb" style="--w:100%" aria-hidden="true"></i></li>
         <li class="paused"><span class="mn">プレミアム</span><span class="md">フル・丁寧仕上げ<em>休止中</em></span><span class="mp">20,000</span><i class="mb" style="--w:100%" aria-hidden="true"></i></li>
-        <li class="solo on"><span class="mn">マスタリングのみ</span><span class="md">MIX済みの音源を仕上げ<em>受付中</em></span><span class="mp">3,000</span></li>
       </ul>
-      <p class="menu-inc">MIXの4プランに込み：ピッチ・タイミング補正／<wbr>ノイズ処理／<wbr>ハモリ1声／<wbr>マスタリング<wbr>（ボーカル3トラックまで）</p>
-      <ul class="menu-opt">
-        <li><span>トラック追加</span><span>+2,000／本</span></li>
-        <li><span>ハモリ追加</span><span>+1,500〜</span></li>
-        <li><span>お急ぎ（7日以内）</span><span>+3,000</span></li>
-        <li><span>修正追加</span><span>+1,500／回</span></li>
-      </ul>
+      <p class="menu-inc">補正・ノイズ処理・ハモリ1声・マスタリング込み</p>
       <div class="menu-foot"><span>税込・円</span><button type="button" class="menu-more" data-go="pro">くわしい料金・仕様 →</button></div>
     </div>
   </section>
@@ -680,36 +689,31 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 
 <!-- MASTERING -->
 <section class="view wrap page" id="v-mastering">
-  <h2>マスタリングだけ頼む</h2>
-  <p class="intro">自分でMIXした音源や、ほかの方にMIXしてもらった音源を、配信や投稿に出せる音量と質感に仕上げます。送るのは完成したMIXのファイル1つだけです。</p>
+  <h2>マスタリング</h2>
+  <p class="intro">MIX済みの音源1つを、配信や投稿に出せる音量と質感に仕上げます。</p>
   <div class="tbl"><table class="opt"><tbody>
-    <tr class="on"><td><b>マスタリングのみ<small class="tag"><i aria-hidden="true">○</i>受付中</small></b><small>MIX済みの音源1ファイル・通常納期1か月（仮）</small></td><td class="n"><span class="u">¥</span>3,000</td></tr>
+    <tr class="on"><td><b>マスタリングのみ<small class="tag"><i aria-hidden="true">○</i>受付中</small></b><small>1曲・通常納期1か月（仮）</small></td><td class="n"><span class="u">¥</span>3,000</td></tr>
   </tbody></table></div>
 
-  <h3>やること</h3>
+  <h3>できること・できないこと</h3>
   <dl class="spec">
-    <dt>音量</dt><dd>YouTubeやサブスクで小さく聞こえないよう、音割れさせずに音圧を上げます。</dd>
-    <dt>音質</dt><dd>こもり・耳に痛い高音・低音のふくらみを、曲全体のバランスで整えます。</dd>
-    <dt>広がり</dt><dd>左右の広がりと奥行きを、ボーカルが埋もれない範囲で調整します。</dd>
+    <dt>できる</dt><dd>音量を上げる／こもり・耳に痛い音を整える／広がりの調整</dd>
+    <dt>できない</dt><dd>歌の補正・ノイズ除去・歌とオケのバランス直し → <button class="lnk" type="button" data-go="pro">ボーカルMIX</button>へ</dd>
   </dl>
 
-  <h3>やらないこと</h3>
-  <p class="note">ボーカルのピッチ・タイミング補正、ノイズ除去、ボーカルとオケのバランス直しは、1つにまとまったファイルからはできません。気になる場合はMIXからの依頼（<button class="lnk" type="button" data-go="pro">料金表</button>）をご検討ください。</p>
-
-  <h3>送るファイル</h3>
+  <h3>送るもの</h3>
   <dl class="spec">
-    <dt>形式</dt><dd>WAV（48 kHz / 24 bit 推奨、44.1 kHzも可）</dd>
-    <dt>書き出し前に</dt><dd>最後に挿したリミッターやマキシマイザーは外し、一番大きいところで -3 dB程度の余裕を残してください。</dd>
-    <dt>あると助かる</dt><dd>目指したい雰囲気の参考曲（URL）</dd>
+    <dt>音源</dt><dd>WAV 1つ（48 kHz / 24 bit 推奨）<br><small>最後のリミッターは外して書き出し</small></dd>
+    <dt>任意</dt><dd>参考曲のURL</dd>
   </dl>
 
-  <p class="pro-go"><button class="cta" type="button" data-go="order" data-plan="マスタリングのみ ¥3,000">マスタリングを依頼する</button><span>フォームで「マスタリングのみ」が選ばれた状態になります</span></p>
+  <p class="pro-go"><button class="cta" type="button" data-go="order" data-plan="マスタリングのみ ¥3,000">マスタリングを依頼する</button></p>
   <p class="back-foot"><button class="back" type="button" data-go="top"><span aria-hidden="true">←</span>トップへ戻る</button></p>
 </section>
 
 <!-- PRO -->
 <section class="view wrap page" id="v-pro">
-  <h2>料金と仕様</h2>
+  <h2>ボーカルMIXの料金と仕様</h2>
   <h3 class="rate-heading">基本料金に含まれる作業</h3>
   <p class="intro">歌のピッチとタイミングを整え、ノイズ処理からマスタリングまで行います。ハモリ作成は1声まで。ボーカルは3トラックまでで、伴奏は本数に含めません。</p>
   <h3 class="rate-heading">プラン別の料金と納期</h3>
@@ -724,10 +728,6 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
     </tbody>
   </table></div>
 
-  <h3>マスタリングだけ頼むとき</h3>
-  <div class="tbl"><table class="opt"><tbody>
-    <tr class="on"><td><b>マスタリングのみ<small class="tag"><i aria-hidden="true">○</i>受付中</small></b><small>MIX済みの音源（1ファイル）の音量と音質を整えて仕上げます。ボーカルの補正やノイズ処理は含みません。<button class="lnk" type="button" data-go="mastering">くわしく</button></small></td><td class="n"><span class="u">¥</span>3,000</td></tr>
-  </tbody></table></div>
 
   <h3>追加料金がかかる作業</h3>
   <div class="tbl"><table class="opt"><tbody>
@@ -752,7 +752,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
     <dt>お支払い</dt><dd>［支払い方法：仮］着手前にお支払い</dd>
     <dt>キャンセル</dt><dd>［キャンセル規定：仮］</dd>
   </dl>
-  <p class="pro-go"><button class="cta" type="button" data-go="order">依頼フォームへ</button><span>現在はショートとマスタリングのみを受付中です</span></p>
+  <p class="pro-go"><button class="cta" type="button" data-go="order">依頼フォームへ</button><span>MIXは現在ショートのみ受付中です</span></p>
   <p class="back-foot"><button class="back" type="button" data-go="top"><span aria-hidden="true">←</span>トップへ戻る</button></p>
 </section>
 
@@ -823,7 +823,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
     <nav class="ft-nav" aria-label="フッター">
       <a href="#beginner">はじめての方</a>
       <a href="#mastering">マスタリング</a>
-      <a href="#pro">料金・仕様</a>
+      <a href="#pro">MIXの料金</a>
       <a href="#order">依頼フォーム</a>
       <small>© 2026 Studio冬桜</small>
     </nav>
@@ -842,7 +842,7 @@ function show(moveFocus = false){
   views.forEach(v => document.getElementById('v-'+v).classList.toggle('on', v===h));
   document.getElementById('backBtn').hidden = h==='top';
   const currentPage = document.getElementById('currentPage');
-  currentPage.textContent = ({beginner:'はじめての方',mastering:'マスタリング',pro:'料金・仕様',order:'依頼フォーム'})[h] || '';
+  currentPage.textContent = ({beginner:'はじめての方',mastering:'マスタリング',pro:'MIXの料金',order:'依頼フォーム'})[h] || '';
   currentPage.hidden = h==='top';
   document.querySelectorAll('.ft-nav a').forEach(link => {
     if(link.hash === '#'+h) link.setAttribute('aria-current','page');
