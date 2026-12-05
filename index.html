@@ -376,6 +376,10 @@ input,select,textarea{font-size:16px}
 .after-steps .t{grid-column:1/-1;font-family:var(--num);font-size:12px;color:var(--sub);letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .after-steps b{grid-column:1/-1;font-weight:600;font-size:14px;color:var(--ink)}
 .after-steps .d{grid-column:1/-1;font-size:13px;color:var(--sub)}
+/* 頼む内容を切り替えたとき、書き換わった案内だけ静かに浮かび上がらせる */
+.swap{animation:swapIn .45s ease-out}
+@keyframes swapIn{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.swap{animation:none}}
 @media (min-width:860px){
   .order-body{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);column-gap:56px;align-items:start}
   .after{position:sticky;top:28px;margin-top:4px;padding-top:0;border-top:0;padding-left:24px;border-left:1px solid var(--line)}
@@ -733,11 +737,11 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
       <div class="f"><label for="song">曲名</label><input id="song" name="song" required aria-describedby="e-song" placeholder="例：〇〇／原曲URLでも可"><div class="err" id="e-song"></div></div>
       <fieldset class="f pick" aria-describedby="e-plan"><legend>頼む内容</legend>
         <label><input type="radio" name="plan" value="ショート ¥6,500" data-n="ショート" data-d="30秒以内" data-p="¥6,500" checked><span><b>ショート</b>30秒以内のボーカルMIX</span><span class="n">¥6,500</span></label>
-        <label><input type="radio" name="plan" value="マスタリングのみ ¥3,000" data-n="マスタリングのみ" data-d="MIX済みの音源" data-p="¥3,000"><span><b>マスタリングのみ</b>MIX済みの音源1つを仕上げ</span><span class="n">¥3,000</span></label>
+        <label><input type="radio" name="plan" value="マスタリングのみ ¥3,000" data-n="マスタリングのみ" data-d="1ファイル" data-p="¥3,000"><span><b>マスタリングのみ</b>MIX済みの音源1つを仕上げ</span><span class="n">¥3,000</span></label>
         <div class="err" id="e-plan"></div></fieldset>
       <p class="grp grp-opt"><span>わかれば書いてください</span><small>あとからメールで送っても大丈夫です</small><i aria-hidden="true"></i></p>
       <div class="f"><label for="x">XのID<em>任意</em></label><input id="x" name="x" placeholder="@"></div>
-      <div class="f"><label for="files">素材のリンク<em>任意</em></label><input id="files" name="files" type="url" placeholder="https://…" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" aria-describedby="h-files e-files"><p class="fh" id="h-files">ボーカルとオケ（マスタリングのみはMIX済みの音源1つ）をアップロードしたら、共有リンクをここに貼ってください。録音前なら空欄のまま、あとで受付メールに返信できます。</p><div class="err" id="e-files"></div></div>
+      <div class="f"><label for="files">素材のリンク<em>任意</em></label><input id="files" name="files" type="url" placeholder="https://…" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" aria-describedby="h-files e-files"><p class="fh" id="h-files">ボーカル（パートごと）とオケを入れたフォルダの共有リンクを貼ってください。録音前なら空欄のまま、あとで受付メールに返信できます。</p><div class="err" id="e-files"></div></div>
       <div class="f"><label for="note">イメージや気になっていること<em>任意</em></label><textarea id="note" name="note" placeholder="例：サビの声をもう少し前に出したい" aria-describedby="h-note"></textarea><p class="fh" id="h-note">「サビの最後の声が小さい」など、気になるところを一言。<br>キーやテンポの例：原曲から半音下げ、<span class="nw">BPM 120</span>。参考曲はURLでどうぞ。</p></div>
       <div class="hp" aria-hidden="true"><label for="website">website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="send"><button class="cta" type="submit" id="submitBtn">依頼を送信する</button><div class="err" id="e-submit" role="alert"></div></div>
@@ -756,7 +760,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
       <ol class="after-steps">
         <li class="now"><span class="t">送信直後</span><b>受付メールが届く</b><span class="d">入力したアドレスに自動で送られます。</span></li>
         <li><span class="t">24時間以内</span><b>金額と納期の連絡</b><span class="d">これを見てから、依頼するか決めてください。</span></li>
-        <li><span class="t">録り終えたら</span><b>素材を送る</b><span class="d">受付メールに返信して、共有リンクを送ります。</span></li>
+        <li id="stepSend"><span class="t">録り終えたら</span><b>素材を送る</b><span class="d">受付メールに返信して、共有リンクを送ります。</span></li>
         <li><span class="t">通常 1か月</span><b>仕上がりを確認</b><span class="d">修正点を伝えて、完成データを受け取ります。</span></li>
       </ol>
     </aside>
@@ -1112,12 +1116,33 @@ form.addEventListener('submit', async e=>{
     form.removeAttribute('aria-busy');
   }
 });
-function syncPlan(){
+/* 頼む内容に合わせて、素材欄・希望欄・「送ったあと」の言葉を切り替える（マスタリングのみは録音もボーカル補正もないため） */
+const PLAN_COPY = {
+  short:{files:'ボーカル（パートごと）とオケを入れたフォルダの共有リンクを貼ってください。録音前なら空欄のまま、あとで受付メールに返信できます。',
+    ph:'例：サビの声をもう少し前に出したい',
+    note:'「サビの最後の声が小さい」など、気になるところを一言。<br>キーやテンポの例：原曲から半音下げ、<span class="nw">BPM 120</span>。参考曲はURLでどうぞ。',
+    step:['録り終えたら','素材を送る','受付メールに返信して、共有リンクを送ります。']},
+  master:{files:'MIX済みの音源（1ファイル）をアップロードしたら、共有リンクをここに貼ってください。MIXがまだなら空欄のまま、あとで受付メールに返信できます。',
+    ph:'例：原曲と並べても小さく聞こえない音量にしたい',
+    note:'「低音がこもる」「配信で小さく聞こえる」など、気になるところを一言。<br>ボーカルの補正は入りません。近づけたい曲があればURLでどうぞ。',
+    step:['MIXが済んだら','音源を送る','受付メールに返信して、MIX済みの音源の共有リンクを送ります。']}
+};
+function syncPlan(quiet){
   const r = document.querySelector('input[name=plan]:checked'); if(!r) return;
+  const c = PLAN_COPY[r.value.indexOf('マスタリング')===0 ? 'master' : 'short'];
+  const note = document.getElementById('note');
+  document.getElementById('h-files').textContent = c.files;
+  note.placeholder = c.ph;
+  document.getElementById('h-note').innerHTML = c.note;
+  const st = document.getElementById('stepSend');
+  st.querySelector('.t').textContent = c.step[0]; st.querySelector('b').textContent = c.step[1]; st.querySelector('.d').textContent = c.step[2];
   document.getElementById('slipPlan').innerHTML = r.dataset.n+'<small>'+r.dataset.d+'</small>';
   document.getElementById('slipPrice').textContent = r.dataset.p;
+  if(quiet===true) return;
+  [document.getElementById('h-files'), document.getElementById('h-note'), st].forEach(el=>{ el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); });
 }
-document.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',syncPlan));
+document.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',()=>syncPlan()));
+window.addEventListener('pageshow',()=>syncPlan(true));
 </script>
 </body>
 </html>
