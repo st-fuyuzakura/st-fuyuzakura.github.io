@@ -411,8 +411,9 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 .ft-cond .n{font-family:var(--num);letter-spacing:.02em}
 .ft-cond .tmp{color:var(--sub);font-size:12px}
 .ft-nav{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;border-top:1px solid var(--line);padding-top:12px}
-.ft-nav button{background:none;border:0;padding:10px 0;min-height:44px;color:var(--sub);font-size:13px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
-.ft-nav button:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.ft-nav a{display:inline-flex;align-items:center;background:none;border:0;padding:10px 0;min-height:44px;color:var(--sub);font-size:13px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
+.ft-nav a[aria-current="page"]{color:var(--ink);font-weight:650;text-decoration-thickness:2px;text-decoration-color:currentColor}
+.ft-nav a:hover{color:var(--ink);text-decoration-color:var(--ink)}
 .ft-nav small{margin-left:auto;font-family:var(--num);font-size:11px;letter-spacing:.08em;color:var(--sub)}
 @media(max-width:620px){.ft{grid-template-columns:1fr;gap:28px;padding-top:32px}.ft-nav{gap:0 20px}.ft-nav small{margin-left:0;width:100%;padding-top:4px}}
 
@@ -780,7 +781,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
   <div class="ft">
     <div>
       <p class="ft-name"><svg viewBox="-34 -34 68 68" aria-hidden="true"><use href="#pt"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/></svg>Studio冬桜</p>
-      <p class="ft-what">歌ってみたのボーカルMIX。補正・ノイズ処理・ハモリ1声・マスタリングまで基本料金に含みます。</p>
+      <p class="ft-what">歌と伴奏を別々に送る方はボーカルMIXへ。MIX済みの音源を仕上げたい方は「マスタリングのみ」を選んでください。</p>
     </div>
     <dl class="ft-cond" aria-label="受付の条件">
       <dt>通常納期</dt><dd>全プラン <span class="n">1</span>か月</dd>
@@ -789,9 +790,9 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
       <dt>X</dt><dd><span class="tmp">［@アカウントID：仮］</span></dd>
     </dl>
     <nav class="ft-nav" aria-label="フッター">
-      <button type="button" data-go="beginner">はじめての方</button>
-      <button type="button" data-go="pro">料金・仕様</button>
-      <button type="button" data-go="order">依頼フォーム</button>
+      <a href="#beginner">はじめての方</a>
+      <a href="#pro">料金・仕様</a>
+      <a href="#order">依頼フォーム</a>
       <small>© 2026 Studio冬桜</small>
     </nav>
   </div>
@@ -811,6 +812,10 @@ function show(moveFocus = false){
   const currentPage = document.getElementById('currentPage');
   currentPage.textContent = ({beginner:'はじめての方',pro:'料金・仕様',order:'依頼フォーム'})[h] || '';
   currentPage.hidden = h==='top';
+  document.querySelectorAll('.ft-nav a').forEach(link => {
+    if(link.hash === '#'+h) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
   document.title = h==='top' ? homeTitle : currentPage.textContent + ' | Studio冬桜';
   if(moveFocus){
     const view = document.getElementById('v-'+h);
