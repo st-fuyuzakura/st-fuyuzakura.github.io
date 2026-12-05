@@ -60,7 +60,9 @@ header{display:flex;justify-content:space-between;align-items:center;max-width:8
 .branch .ln line{stroke:var(--sub);stroke-width:.7;opacity:.8}
 .branch .st circle{fill:var(--sub)}
 .hero h1{font-family:var(--serif);font-size:clamp(28px,3.5vw,42px);line-height:1.6;font-weight:500;margin:0;letter-spacing:-.025em}
-.hero-copy{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:end;margin:0 0 40px}
+.hero-copy{margin:0 0 36px}
+.hero-copy .spec{margin-top:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero p.lead{color:var(--sub);margin:0;max-width:24em;font-size:16px;line-height:1.95}
 /* 説明文の下に、確定済みの納期と最安料金を計器の目盛りのように並べる（料金を変えたらここも直す） */
 .hero-side{margin-bottom:7px}
@@ -545,11 +547,10 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
     </section>
 
     <div class="hero-copy">
-    <h1><span class="l"><span>その歌声、</span></span><span class="l"><span>ちゃんと届く音に。</span></span></h1>
+    <h1 class="vh">Studio冬桜　歌ってみたのボーカルMIXとマスタリング</h1>
     <div class="hero-side">
-      <p class="lead">歌ってみたのボーカルMIX。ピッチとタイミングを整え、ノイズを消し、オケになじませてマスタリングまで。</p>
       <ul class="spec" aria-label="料金と納期の目安">
-        <li><span class="k">料金</span><b>¥6,500</b>から</li>
+        <li><span class="k">MIX料金</span><b>¥6,500</b>から</li>
         <li><span class="k">通常納期</span><b>1</b>か月</li>
         <li><span class="k">お急ぎ</span><b>7</b>日以内</li>
       </ul>
@@ -559,6 +560,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 
     <div class="doors">
       <button class="door main" type="button" data-go="beginner"><b>はじめて依頼する</b><span>質問は<em>3</em>つ。歌った長さと仕上げ方から、プランと料金の目安が出ます</span></button>
+      <button class="door" type="button" data-go="mastering"><b>マスタリングだけ頼む</b><span>MIX済みの音源を1つ送るだけ。<em>3,000</em>円</span></button>
       <button class="door" type="button" data-go="pro"><b>料金・仕様を見る</b><span>トラック数、ハモリ、追加料金、素材の渡し方</span></button>
     </div>
     <p class="door-direct">30秒以内・基本料金6,500円<button type="button" data-go="order">ショートの依頼フォームへ<span aria-hidden="true"> →</span></button></p>
@@ -676,6 +678,35 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
   <p class="back-foot"><button class="back" type="button" data-go="top"><span aria-hidden="true">←</span>トップへ戻る</button></p>
 </section>
 
+<!-- MASTERING -->
+<section class="view wrap page" id="v-mastering">
+  <h2>マスタリングだけ頼む</h2>
+  <p class="intro">自分でMIXした音源や、ほかの方にMIXしてもらった音源を、配信や投稿に出せる音量と質感に仕上げます。送るのは完成したMIXのファイル1つだけです。</p>
+  <div class="tbl"><table class="opt"><tbody>
+    <tr class="on"><td><b>マスタリングのみ<small class="tag"><i aria-hidden="true">○</i>受付中</small></b><small>MIX済みの音源1ファイル・通常納期1か月（仮）</small></td><td class="n"><span class="u">¥</span>3,000</td></tr>
+  </tbody></table></div>
+
+  <h3>やること</h3>
+  <dl class="spec">
+    <dt>音量</dt><dd>YouTubeやサブスクで小さく聞こえないよう、音割れさせずに音圧を上げます。</dd>
+    <dt>音質</dt><dd>こもり・耳に痛い高音・低音のふくらみを、曲全体のバランスで整えます。</dd>
+    <dt>広がり</dt><dd>左右の広がりと奥行きを、ボーカルが埋もれない範囲で調整します。</dd>
+  </dl>
+
+  <h3>やらないこと</h3>
+  <p class="note">ボーカルのピッチ・タイミング補正、ノイズ除去、ボーカルとオケのバランス直しは、1つにまとまったファイルからはできません。気になる場合はMIXからの依頼（<button class="lnk" type="button" data-go="pro">料金表</button>）をご検討ください。</p>
+
+  <h3>送るファイル</h3>
+  <dl class="spec">
+    <dt>形式</dt><dd>WAV（48 kHz / 24 bit 推奨、44.1 kHzも可）</dd>
+    <dt>書き出し前に</dt><dd>最後に挿したリミッターやマキシマイザーは外し、一番大きいところで -3 dB程度の余裕を残してください。</dd>
+    <dt>あると助かる</dt><dd>目指したい雰囲気の参考曲（URL）</dd>
+  </dl>
+
+  <p class="pro-go"><button class="cta" type="button" data-go="order" data-plan="マスタリングのみ ¥3,000">マスタリングを依頼する</button><span>フォームで「マスタリングのみ」が選ばれた状態になります</span></p>
+  <p class="back-foot"><button class="back" type="button" data-go="top"><span aria-hidden="true">←</span>トップへ戻る</button></p>
+</section>
+
 <!-- PRO -->
 <section class="view wrap page" id="v-pro">
   <h2>料金と仕様</h2>
@@ -695,7 +726,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 
   <h3>マスタリングだけ頼むとき</h3>
   <div class="tbl"><table class="opt"><tbody>
-    <tr class="on"><td><b>マスタリングのみ<small class="tag"><i aria-hidden="true">○</i>受付中</small></b><small>MIX済みの音源（1ファイル）の音量と音質を整えて仕上げます。ボーカルの補正やノイズ処理は含みません。</small></td><td class="n"><span class="u">¥</span>3,000</td></tr>
+    <tr class="on"><td><b>マスタリングのみ<small class="tag"><i aria-hidden="true">○</i>受付中</small></b><small>MIX済みの音源（1ファイル）の音量と音質を整えて仕上げます。ボーカルの補正やノイズ処理は含みません。<button class="lnk" type="button" data-go="mastering">くわしく</button></small></td><td class="n"><span class="u">¥</span>3,000</td></tr>
   </tbody></table></div>
 
   <h3>追加料金がかかる作業</h3>
@@ -791,6 +822,7 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
     </dl>
     <nav class="ft-nav" aria-label="フッター">
       <a href="#beginner">はじめての方</a>
+      <a href="#mastering">マスタリング</a>
       <a href="#pro">料金・仕様</a>
       <a href="#order">依頼フォーム</a>
       <small>© 2026 Studio冬桜</small>
@@ -803,14 +835,14 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbxsRdi_iVPfXKcYsvTHmD8VXovn9ZcLGcKOgHeOGkjlE5voNLj8hm9fcxYc5E1ngxXx/exec';
 
 const homeTitle = document.title;
-const views = ['top','beginner','pro','order'];
+const views = ['top','beginner','mastering','pro','order'];
 function show(moveFocus = false){
   let h = location.hash.replace('#','') || 'top';
   if(!views.includes(h)) h = 'top';
   views.forEach(v => document.getElementById('v-'+v).classList.toggle('on', v===h));
   document.getElementById('backBtn').hidden = h==='top';
   const currentPage = document.getElementById('currentPage');
-  currentPage.textContent = ({beginner:'はじめての方',pro:'料金・仕様',order:'依頼フォーム'})[h] || '';
+  currentPage.textContent = ({beginner:'はじめての方',mastering:'マスタリング',pro:'料金・仕様',order:'依頼フォーム'})[h] || '';
   currentPage.hidden = h==='top';
   document.querySelectorAll('.ft-nav a').forEach(link => {
     if(link.hash === '#'+h) link.setAttribute('aria-current','page');
@@ -829,7 +861,13 @@ function show(moveFocus = false){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', () => show(true));
-document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => location.hash = b.dataset.go));
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+  if(b.dataset.plan){
+    const r = document.querySelector('input[name=plan][value="'+b.dataset.plan+'"]');
+    if(r && !r.checked){ r.checked = true; r.dispatchEvent(new Event('change',{bubbles:true})); }
+  }
+  location.hash = b.dataset.go;
+}));
 document.getElementById('backBtn').addEventListener('click', () => location.hash = 'top');
 show();
 
