@@ -527,6 +527,28 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 }
 .svc .cta{background:transparent;color:var(--ink);border:1px solid var(--sub);font-weight:500;padding:12px 22px;min-height:48px}
 .svc .cta:hover{border-color:var(--ink)}
+.ms-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 22px;margin:-8px 0 34px}
+.ms-price .svc-price{font-size:46px}
+.ms-price .svc-st{margin:0}
+.ms-meta{margin:0;flex-basis:100%;font-family:var(--support);font-size:13px;color:var(--sub)}
+.ms-meta i{font-style:normal;margin:0 .5em;opacity:.6}
+.ms-io{margin:0 0 12px;display:grid;grid-template-columns:118px 1fr;column-gap:16px;max-width:640px}
+.ms-names p,.ms-lanes svg{height:48px;margin:0;border-top:1px solid var(--line);box-sizing:border-box}
+.ms-names p:last-child,.ms-lanes svg:last-of-type{border-bottom:1px solid var(--line)}
+.ms-names p{display:flex;flex-direction:column;justify-content:center;gap:3px}
+.ms-names span{font-family:var(--support);font-size:11px;letter-spacing:.08em;color:var(--sub)}
+.ms-names code{font:500 12px/1.2 var(--num);color:var(--ink)}
+.ms-lanes{position:relative;overflow:hidden}
+.ms-lanes svg{display:block;width:100%;padding:6px 0}
+.ms-w path{fill:none;stroke-width:1.6px;vector-effect:non-scaling-stroke}
+.ms-in path{stroke:#62686f}.ms-out path{stroke:var(--ink)}
+.ms-ph{position:absolute;top:0;bottom:0;left:34%;width:1px;background:var(--ink);opacity:.45}
+@media (prefers-reduced-motion:no-preference){.ms-ph{animation:msph 12s linear infinite}}
+@keyframes msph{from{left:0}to{left:100%}}
+.ms-io figcaption{grid-column:1/-1;margin:10px 0 0;font-family:var(--support);font-size:13px;line-height:1.75;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+.ms-io em{font-style:normal;color:var(--ink)}
+dd.kp{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:620px){.ms-io{grid-template-columns:86px 1fr;column-gap:10px}.ms-price .svc-price{font-size:40px}}
 </style>
 </head>
 <body class="intro">
@@ -691,14 +713,25 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 <section class="view wrap page" id="v-mastering">
   <h2>マスタリング</h2>
   <p class="intro">MIX済みの音源1つを、配信や投稿に出せる音量と質感に仕上げます。</p>
-  <div class="tbl"><table class="opt"><tbody>
-    <tr class="on"><td><b>マスタリングのみ<small class="tag"><i aria-hidden="true">○</i>受付中</small></b><small>1曲・通常納期1か月（仮）</small></td><td class="n"><span class="u">¥</span>3,000</td></tr>
-  </tbody></table></div>
+  <div class="ms-price">
+    <p class="svc-price"><span class="u">¥</span>3,000</p>
+    <p class="svc-st"><i aria-hidden="true">○</i>受付中</p>
+    <p class="ms-meta">1曲<i>／</i>通常納期 1か月（仮）</p>
+  </div>
+  <figure class="ms-io" aria-label="送る音源と受け取る音源の例。音量の小さいMIX済みの音源1つが、音量のそろった1つになって戻ります">
+    <div class="ms-names" aria-hidden="true"><p><span>送る</span><code>mix.wav</code></p><p><span>受け取る</span><code>master.wav</code></p></div>
+    <div class="ms-lanes" aria-hidden="true">
+      <svg class="ms-w ms-in" viewBox="0 0 480 40" preserveAspectRatio="none"><path d="M1 15.3v9.3M6 14.3v11.3M11 14.6v10.9M16 15.8v8.5M21 15.7v8.6M26 15.6v8.9M31 14.4v11.2M36 15.2v9.6M41 13.7v12.7M46 13.7v12.6M51 8.6v22.9M56 12.7v14.7M61 14.8v10.3M66 14.3v11.4M71 14.7v10.7M76 13.2v13.7M81 13.4v13.1M86 15.0v10.0M91 13.1v13.9M96 14.2v11.6M101 13.8v12.4M106 12.8v14.5M111 14.6v10.9M116 13.8v12.5M121 13.2v13.6M126 12.5v15.0M131 14.3v11.4M136 15.2v9.7M141 15.6v8.9M146 13.6v12.8M151 13.4v13.1M156 14.1v11.9M161 14.5v11.0M166 13.9v12.1M171 15.0v10.0M176 16.1v7.7M181 14.8v10.4M186 14.6v10.9M191 15.7v8.7M196 16.6v6.8M201 16.4v7.3M206 16.6v6.7M211 16.6v6.9M216 16.1v7.8M221 14.0v12.0M226 12.3v15.4M231 11.3v17.3M236 13.4v13.2M241 13.2v13.7M246 10.9v18.1M251 13.8v12.3M256 13.6v12.8M261 12.3v15.4M266 14.4v11.1M271 13.1v13.9M276 10.8v18.4M281 12.4v15.2M286 7.6v24.8M291 10.8v18.4M296 10.8v18.4M301 12.6v14.9M306 13.6v12.8M311 13.7v12.6M316 13.0v14.0M321 8.6v22.9M326 13.7v12.6M331 13.2v13.6M336 13.4v13.2M341 10.8v18.5M346 12.2v15.6M351 11.6v16.8M356 9.3v21.4M361 10.9v18.1M366 12.6v14.8M371 11.3v17.4M376 8.9v22.1M381 12.7v14.6M386 13.8v12.5M391 10.4v19.1M396 13.7v12.7M401 12.6v14.9M406 14.4v11.2M411 14.7v10.6M416 13.5v13.0M421 14.2v11.7M426 12.6v14.8M431 12.5v15.0M436 12.7v14.7M441 14.6v10.9M446 11.3v17.4M451 15.2v9.5M456 14.6v10.8M461 12.6v14.8M466 12.8v14.5M471 12.8v14.4M476 15.1v9.9"/></svg>
+      <svg class="ms-w ms-out" viewBox="0 0 480 40" preserveAspectRatio="none"><path d="M1 3.1v33.8M6 2.9v34.3M11 2.9v34.2M16 3.2v33.6M21 3.2v33.6M26 3.1v33.7M31 2.9v34.3M36 3.1v33.9M41 2.7v34.6M46 2.7v34.6M51 1.8v36.5M56 2.4v35.1M61 2.9v34.1M66 2.9v34.3M71 2.9v34.1M76 2.6v34.8M81 2.6v34.7M86 3.0v34.0M91 2.6v34.9M96 2.8v34.4M101 2.7v34.6M106 2.5v35.0M111 2.9v34.2M116 2.7v34.6M121 2.6v34.8M126 2.4v35.1M131 2.9v34.3M136 3.1v33.9M141 3.1v33.7M146 2.7v34.6M151 2.6v34.7M156 2.8v34.4M161 2.9v34.2M166 2.8v34.5M171 3.0v34.0M176 3.4v33.3M181 2.9v34.1M186 2.9v34.2M191 3.2v33.6M196 3.5v33.0M201 3.4v33.2M206 3.5v33.0M211 3.5v33.0M216 3.4v33.3M221 2.8v34.5M226 2.4v35.2M231 2.2v35.6M236 2.6v34.7M241 2.6v34.9M246 2.1v35.7M251 2.8v34.5M256 2.7v34.6M261 2.4v35.2M266 2.9v34.3M271 2.6v34.9M276 2.1v35.8M281 2.4v35.2M286 1.6v36.8M291 2.1v35.8M296 2.1v35.8M301 2.4v35.1M306 2.7v34.6M311 2.7v34.6M316 2.6v34.9M321 1.8v36.5M326 2.7v34.6M331 2.6v34.8M336 2.6v34.7M341 2.1v35.8M346 2.4v35.2M351 2.2v35.5M356 1.9v36.3M361 2.1v35.7M366 2.4v35.1M371 2.2v35.6M376 1.8v36.4M381 2.5v35.0M386 2.7v34.6M391 2.1v35.9M396 2.7v34.6M401 2.4v35.1M406 2.9v34.3M411 2.9v34.1M416 2.6v34.7M421 2.8v34.4M426 2.4v35.1M431 2.4v35.1M436 2.4v35.1M441 2.9v34.2M446 2.2v35.6M451 3.1v33.8M456 2.9v34.2M461 2.4v35.1M466 2.5v35.0M471 2.5v35.0M476 3.1v33.9"/></svg>
+      <i class="ms-ph"></i>
+    </div>
+    <figcaption>音量の変わり方のイメージ。歌とオケは<em>1ファイル</em>にまとめたまま送ります。</figcaption>
+  </figure>
 
   <h3>できること・できないこと</h3>
   <dl class="spec">
-    <dt>できる</dt><dd>音量を上げる／こもり・耳に痛い音を整える／広がりの調整</dd>
-    <dt>できない</dt><dd>歌の補正・ノイズ除去・歌とオケのバランス直し → <button class="lnk" type="button" data-go="pro">ボーカルMIX</button>へ</dd>
+    <dt>できる</dt><dd class="kp">音量を上げる／<wbr>こもり・耳に痛い音を整える／<wbr>広がりの調整</dd>
+    <dt>できない</dt><dd class="kp">歌の補正・<wbr>ノイズ除去・<wbr>歌とオケのバランス直し<br><small>これらは<button class="lnk" type="button" data-go="pro">ボーカルMIX</button>で</small></dd>
   </dl>
 
   <h3>送るもの</h3>
