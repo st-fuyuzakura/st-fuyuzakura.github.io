@@ -406,7 +406,18 @@ footer::before{content:"";display:block;height:9px;border-top:1px solid var(--li
 .ft{max-width:880px;margin:0 auto;padding:40px clamp(28px,8vw,48px) 36px;display:grid;grid-template-columns:1fr minmax(0,340px);gap:32px 48px}
 .ft-name{font-family:var(--serif);font-weight:600;letter-spacing:.1em;color:var(--ink);font-size:16px;display:flex;align-items:center;gap:8px;margin:0}
 .ft-name svg{width:16px;height:16px;fill:var(--sakura)}
-.ft-what{margin:6px 0 0}
+.ft-lead{margin:22px 0 8px;font-size:12px;color:var(--sub);letter-spacing:.06em}
+.ft-route{list-style:none;margin:0;padding:0;max-width:420px}
+.ft-route li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ft-route li:last-child{border-bottom:1px solid var(--line)}
+.ft-route li::after{content:"";grid-column:2;grid-row:1;height:0;border-top:1px dashed var(--line);position:relative}
+.ft-src{grid-column:1;display:flex;flex-direction:column;color:var(--ink);font-size:13px;line-height:1.5}
+.ft-files{font-family:var(--num);font-size:11px;color:var(--sub);letter-spacing:.02em}
+.ft-route a{grid-column:3;grid-row:1;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;padding:8px 0 8px 14px;position:relative;min-height:44px;display:inline-flex;align-items:center}
+.ft-route a::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-top:1px solid var(--sub);border-right:1px solid var(--sub);transform:rotate(45deg);transition:transform .2s,border-color .2s}
+.ft-route a:hover{text-decoration:underline;text-underline-offset:5px}
+.ft-route a:hover::before{border-color:var(--ink);transform:translateX(2px) rotate(45deg)}
+.ft-cond .nw{display:inline-block}
 .ft-cond{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 20px}
 .ft-cond dt{color:var(--sub);font-size:12px;padding-top:2px}
 .ft-cond dd{margin:0;color:var(--ink);font-size:14px;font-weight:400}
@@ -736,7 +747,7 @@ dd.kp{word-break:keep-all;overflow-wrap:anywhere}
 
   <h3>送るもの</h3>
   <dl class="spec">
-    <dt>音源</dt><dd>WAV 1つ（48 kHz / 24 bit 推奨）<br><small>最後のリミッターは外して書き出し</small></dd>
+    <dt>音源</dt><dd>WAV 1つ（48 kHz / 24 bit 推奨）<br><small>最後のリミッターは外し、割れていない状態（ピークが0 dBを超えない）で書き出し</small></dd>
     <dt>任意</dt><dd>参考曲のURL</dd>
   </dl>
 
@@ -845,12 +856,17 @@ dd.kp{word-break:keep-all;overflow-wrap:anywhere}
   <div class="ft">
     <div>
       <p class="ft-name"><svg viewBox="-34 -34 68 68" aria-hidden="true"><use href="#pt"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/></svg>Studio冬桜</p>
-      <p class="ft-what">歌と伴奏を別々に送る方はボーカルMIXへ。MIX済みの音源を仕上げたい方は「マスタリングのみ」を選んでください。</p>
+      <p class="ft-lead">手元の素材で選ぶ</p>
+      <ul class="ft-route" aria-label="手元の素材で選ぶ">
+        <li><span class="ft-src"><span class="ft-files">vocal.wav ＋ inst.wav</span>歌とオケが別々</span><a href="#pro">ボーカルMIX</a></li>
+        <li><span class="ft-src"><span class="ft-files">mix.wav</span>1つにまとまっている</span><a href="#mastering">マスタリング</a></li>
+      </ul>
     </div>
     <dl class="ft-cond" aria-label="受付の条件">
-      <dt>通常納期</dt><dd>全プラン <span class="n">1</span>か月</dd>
+      <dt>受付中</dt><dd><span class="nw">ショート（30秒以内）</span>・<span class="nw">マスタリングのみ</span></dd>
+      <dt>通常納期</dt><dd><span class="n">1</span>か月<span class="tmp">（マスタリングは仮）</span></dd>
       <dt>お急ぎ</dt><dd><span class="n">7</span>日以内・追加 <span class="n">¥3,000</span></dd>
-      <dt>受付</dt><dd>ショート・マスタリングのみ／依頼フォームから</dd>
+      <dt>申込み</dt><dd>依頼フォームから</dd>
       <dt>X</dt><dd><span class="tmp">［@アカウントID：仮］</span></dd>
     </dl>
     <nav class="ft-nav" aria-label="フッター">
