@@ -361,6 +361,23 @@ input,select,textarea{font-size:16px}
 .grp small{color:var(--sub);font-size:12px;letter-spacing:0;order:4;flex-basis:100%}
 .grp-opt{margin-top:6px;color:var(--sub)}
 #v-order .intro{max-width:36em;text-wrap:pretty}
+/* フォーム冒頭：入力の量・返信・費用を計器の目盛りのように */
+.order-meter{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:660px;margin:12px 0 52px;padding-top:16px;font-family:var(--support)}
+.order-meter::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-top:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12px)}
+.order-meter>div{border-left:1px solid var(--sub);padding:0 12px 2px 14px}
+.order-meter dt{margin:0;font-size:12px;letter-spacing:.1em;color:var(--sub)}
+.order-meter dd{margin:0}
+.om-v{font-family:var(--num);font-size:30px;font-weight:500;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums}
+.om-v small{font-family:var(--support);font-size:13px;font-weight:400;color:var(--sub);margin-left:3px}
+.om-v small.y{margin:0 2px 0 0}
+.om-n{margin-top:4px!important;font-size:12px;line-height:1.6;color:var(--sub)}
+@media(max-width:620px){
+  .order-meter{grid-template-columns:1fr;margin:8px 0 40px;padding-top:12px}
+  .order-meter>div{display:grid;grid-template-columns:6.2em 1fr;align-items:baseline;column-gap:8px;padding:8px 0 10px 12px;border-bottom:1px dotted var(--line)}
+  .order-meter dt{letter-spacing:.06em}
+  .om-v{font-size:22px}
+  .om-n{grid-column:2;margin-top:0!important}
+}
 .f .lnk{display:inline-block}
 #orderForm .send .cta{background:transparent;color:var(--ink);border:1px solid var(--ink);font-weight:600;padding:14px 32px}
 #orderForm .send .cta:hover{background:var(--ink);color:var(--bg)}
@@ -804,7 +821,11 @@ dd.kp{word-break:keep-all;overflow-wrap:anywhere}
 <section class="view wrap page" id="v-order">
   <div id="formWrap">
     <h2>依頼フォーム</h2>
-    <p class="intro">受付中はショート（30秒以内のボーカルMIX・6,500円）と、マスタリングのみ（3,000円）です。金額と納期はメールでお知らせします。依頼するかは、返信を見てから決められます。</p>
+    <dl class="order-meter">
+      <div><dt>必須</dt><dd class="om-v">3<small>つ</small></dd><dd class="om-n">活動名・メール・曲名</dd></div>
+      <div><dt>返信</dt><dd class="om-v">24<small>時間以内</small></dd><dd class="om-n">金額と納期をメールで</dd></div>
+      <div><dt>送るだけなら</dt><dd class="om-v"><small class="y">¥</small>0</dd><dd class="om-n">依頼するかは返信を見て決める</dd></div>
+    </dl>
     <div class="order-body">
     <form id="orderForm" novalidate>
       <p class="grp"><span>ご連絡先と曲名</span><i aria-hidden="true"></i></p>
