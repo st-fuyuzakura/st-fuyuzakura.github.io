@@ -1223,8 +1223,8 @@ form.addEventListener('submit', async e=>{
     title.focus();
     title.scrollIntoView({block:'center', behavior:'instant'});
   }catch(err){
-    document.getElementById('e-submit').textContent = '送信できませんでした。通信状況を確認して、もう一度送信してください。';
-    btn.disabled = false; btn.textContent = '依頼を送信する';
+    document.getElementById('e-submit').textContent = '受付を確認できませんでした。まず、受付メールが届いているかご確認ください。数分待っても届かない場合は、通信環境を確認して再送できます。';
+    btn.disabled = false; btn.textContent = '入力内容を再送する';
   }finally{
     form.removeAttribute('aria-busy');
   }
